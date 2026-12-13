@@ -18,5 +18,5 @@ Unit Delay (1/z) blocks break algebraic loops and align discrete sample times, w
 
 OUTPUT WAVEFORMS
 
-![Alt Text](images/example.png)
+![Alt Text](Power , VPV and IPV bus.png)
 
