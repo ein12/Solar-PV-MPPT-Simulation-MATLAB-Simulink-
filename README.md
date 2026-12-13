@@ -1,4 +1,4 @@
-# Solar-PV-MPPT-Simulation-MATLAB-Simulink-
+# Solar-PV-MPPT-Simulation-MATLAB-Simulink
 
 Control & System Logic Summary:
 
