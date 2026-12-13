@@ -1,5 +1,7 @@
 # Solar-PV-MPPT-Simulation-MATLAB-Simulink
 
+I have taken the power rating for the Solar PV as 250 W, with final V_OUT expected around 48V.
+
 Control & System Logic Summary:
 
 1. P&O MPPT (Vref Generation):
