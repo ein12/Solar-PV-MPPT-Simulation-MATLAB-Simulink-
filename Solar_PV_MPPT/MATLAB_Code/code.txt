@@ -1,0 +1,46 @@
+function Vref = po_vref_mppt(Vpv, Ipv)
+% Perturb and Observe MPPT generating reference PV voltage Vref
+persistent V_prev P_prev Vref_prev
+if isempty(V_prev)
+    V_prev    = 30;   % Initial PV voltage guess (Vmp = 30 V)
+    P_prev    = 0;
+    Vref_prev = 30;   % Initial reference voltage (V)
+end
+
+deltaV   = 0.2;       % Voltage perturbation step (V); tune for low steady-state ripple
+Vref_min = 10;        % Lower bound for Vref (V)
+Vref_max = 36;        % Upper bound near Voc (37 V)
+
+Ppv = Vpv * Ipv;
+dP  = Ppv - P_prev;
+dV  = Vpv - V_prev;
+
+if abs(dP) > 1e-3
+    if dP > 0
+        if dV > 0
+            % Power increased when voltage increased -> keep raising Vref
+            Vref = Vref_prev + deltaV;
+        else
+            % Power increased when voltage decreased -> keep lowering Vref
+            Vref = Vref_prev - deltaV;
+        end
+    else
+        if dV > 0
+            % Power decreased when voltage increased -> lower Vref
+            Vref = Vref_prev - deltaV;
+        else
+            % Power decreased when voltage decreased -> raise Vref
+            Vref = Vref_prev + deltaV;
+        end
+    end
+else
+    Vref = Vref_prev;
+end
+
+% Clamp Vref within safe PV operating bounds
+Vref = min(max(Vref, Vref_max * 0 + Vref_min), Vref_max);
+
+% Store states for next MPPT step
+V_prev    = Vpv;
+P_prev    = Ppv;
+Vref_prev = Vref;
