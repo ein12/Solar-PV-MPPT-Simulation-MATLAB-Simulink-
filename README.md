@@ -13,3 +13,9 @@ The saturated duty cycle D is compared (>) against a 200 kHz (5 µs period), [0,
 
 4. Bus & Loop Conditioning:
 Unit Delay (1/z) blocks break algebraic loops and align discrete sample times, while a Simulink bus groups measurement signals (VPV, IPV, PPV) for clean monitoring and scope capture.
+
+
+
+OUTPUT WAVEFORMS
+
+![Alt Text](SOLAR_PV_MPPT/Results/Power, VPV and IPV bus.png)
